@@ -1,0 +1,95 @@
+
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <stdio.h>
+#define MAX_WORDS 1000
+#define WORD_LEN 5
+
+#define GREEN  "\033[1;32m"
+#define YELLOW "\033[1;33m"
+#define RED    "\033[1;31m"
+#define RESET  "\033[0m"
+
+#ifdef _WIN32
+#include <windows.h>
+void enableANSI() {
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD dwMode = 0;
+    GetConsoleMode(hOut, &dwMode);
+    dwMode |= 0x0004; // ENABLE_VIRTUAL_TERMINAL_PROCESSING
+    SetConsoleMode(hOut, dwMode);
+}
+#endif
+
+int main() {
+
+#ifdef _WIN32
+    enableANSI();
+#endif
+
+    FILE *file = fopen("dictionnaire.txt", "r");
+    if (!file) {
+        printf("Erreur : impossible d�ouvrir le fichier dictionnaire.txt\n");
+        return 1;
+    }
+
+    char words[MAX_WORDS][WORD_LEN + 1];
+    int count = 0;
+
+    while (count < MAX_WORDS && fscanf(file, "%5s", words[count]) == 1) {
+        if (strlen(words[count]) == WORD_LEN)
+            count++;
+    }
+    fclose(file);
+
+    srand(time(NULL));
+    char secret[WORD_LEN + 1];
+    strcpy(secret, words[rand() % count]);
+
+    char guess[100];
+    int attempts = 5;
+
+    printf("=== WORD GUESSER ===\n");
+
+    while (attempts > 0) {
+
+        printf("Essai %d : ", 6 - attempts);
+        scanf("%s", guess);
+
+        if (strlen(guess) != WORD_LEN) {
+            printf("Le mot doit faire 5 lettres.\n");
+            continue;
+        }
+
+        if (strcmp(guess, secret) == 0) {
+            printf(GREEN "Bravo ! Le mot �tait %s\n" RESET, secret);
+            return 0;
+        }
+
+        printf("R�sultat : ");
+        for (int i = 0; i < WORD_LEN; i++) {
+            if (guess[i] == secret[i]) {
+                printf(GREEN "%c" RESET, guess[i]);
+            } else {
+                int present = 0;
+                for (int j = 0; j < WORD_LEN; j++) {
+                    if (guess[i] == secret[j]) {
+                        present = 1;
+                        break;
+                    }
+                }
+                if (present)
+                    printf(YELLOW "%c" RESET, guess[i]);
+                else
+                    printf(RED "%c" RESET, guess[i]);
+            }
+        }
+
+        printf("\n\n");
+        attempts--;
+    }
+
+    printf("Perdu ! Le mot �tait : %s\n", secret);
+    return 0;
+}
