@@ -1,4 +1,4 @@
-# 🟩 Wordle Game & Solver (C)
+# 🟩 Wordle Game & Solver 
 
 A **C-language implementation of the Wordle game**, featuring both:
 - 🎮 **Player mode** (you guess the word)
@@ -49,4 +49,55 @@ This project recreates the original Wordle feedback system and demonstrates basi
 ---
 
 ## 📂 Project Structure
+Wordle-Game-Solver/
+│
+├── main.c            # Main menu and program entry point
+├── wordle_game.c     # Wordle game (player guesses)
+├── wordle_solver.c   # Solver logic (computer guesses)
+├── dictionary.txt    # List of valid words
+├── colors.h          # ANSI color macros
+└── README.md         # Project documentation
 
+---
+## How to Build
+You need a C compiler (like GCC) installed.
+
+### Using GCC directly:
+```bash
+gcc -Wall -std=c99 src/main.c src/utils.c src/game.c src/solver.c -o wordle
+```
+
+### Using Make (if available):
+```bash
+make
+```
+
+## Run??
+
+Run the program to play a random game:
+```bash
+./wordle
+```
+Or play with a specific word:
+```bash
+./wordle apple
+```
+
+### Run the Solver
+Run the automated solver on a random word:
+```bash
+./wordle --solve
+```
+Run the solver on a specific word:
+```bash
+./wordle --solve crane
+```
+
+Example:
+Computer guess: CRANE
+Feedback: G Y R R G
+
+Author
+Abderrahmane Derradji/242431370906/Groupe 2
+Imad Eddine Aissaoui/242431370909/Groupe 2
+Mohammed Dhiae eddinne saidani/242431370913/Groupe 2
